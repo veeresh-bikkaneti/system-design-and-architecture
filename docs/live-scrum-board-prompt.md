@@ -1,6 +1,6 @@
 # Unified Prompt: Live Scrum Board (React SoC) + Seat Governance
 
-Fill in the blanks below, set `SEAT` and `MODE`, and paste this entire prompt to the agent.
+Blanks are filled for this project. Set `SEAT` and `MODE`, and paste this entire prompt to the agent.
 
 ## Run Configuration
 - **SEAT**: <seat> (e.g. chrome, opera, firefox, cursor)
@@ -8,11 +8,11 @@ Fill in the blanks below, set `SEAT` and `MODE`, and paste this entire prompt to
 - **OWNER**: Veeresh (2026-12-17)
 
 ### Project Blanks (used in `BUILD_BOARD`)
-- **PROJECT**: ____ (folder under `C:\Users\veere\source\repos\`)
-- **REPO**: ____ (owner/name on GitHub)
-- **HOSTING**: ____ (GitHub Pages by default)
-- **LANES**: ____ (e.g. Product, Quality, Platform, Debt, Docs)
-- **AGENTS**: ____ (e.g. opencode, codex, claude, or people's names)
+- **PROJECT**: `system-design-and-architecture` (folder under `C:\Users\veere\source\repos\`)
+- **REPO**: `veeresh-bikkaneti/system-design-and-architecture`
+- **HOSTING**: GitHub Pages
+- **LANES**: Content, Quality, Platform, Debt, Docs
+- **AGENTS**: chrome, opera, firefox, cursor
 
 ---
 
