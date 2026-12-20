@@ -1,6 +1,6 @@
 # Ben routing eval
 
-153 diagnosis + 60 holdout cases, lesson index d7cf5587d308a692. Regenerate with `npm run eval:ben`.
+153 diagnosis + 60 holdout cases, lesson index 7d6ed652b3c8dfcb. Regenerate with `npm run eval:ben`.
 
 | pipeline, set | accuracy | drift: off-course answered | off-course, lessons offered | course turned away |
 |---|---|---|---|---|

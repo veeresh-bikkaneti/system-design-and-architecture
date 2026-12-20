@@ -51,15 +51,17 @@ export function startIdleWatch(now: () => number = () => Date.now()): () => void
 
   const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart'];
   for (const ev of events) window.addEventListener(ev, onActivity, { passive: true });
-  document.addEventListener('visibilitychange', () => {
+  const onVisibility = () => {
     if (document.visibilityState === 'hidden') onHidden();
-  });
+  };
+  document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('pagehide', onHidden);
 
   const interval = setInterval(tick, SYNC_TICK_MS);
   return () => {
     clearInterval(interval);
     for (const ev of events) window.removeEventListener(ev, onActivity);
+    document.removeEventListener('visibilitychange', onVisibility);
     window.removeEventListener('pagehide', onHidden);
   };
 }
