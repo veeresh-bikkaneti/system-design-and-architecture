@@ -1,8 +1,8 @@
-CORPUS: questions=190 options=760 strict=64 tied=3 inclusive=67
-CORPUS %: strict=33.7 inclusive=35.3
-CORPUS means: correct=86.2 distractor=63.0
+CORPUS: questions=190 options=760 strict=0 tied=1 inclusive=1
+CORPUS %: strict=0.0 inclusive=0.5
+CORPUS means: correct=86.2 distractor=71.8
 POSITIONS: [45, 45, 51, 49]
-LESSONS 100% strict (>=4q): 11: ['anti-corruption-layer', 'consensus-raft', 'designing-chat-at-scale', 'distributed-transactions', 'domain-driven-design', 'event-sourcing-cqrs', 'graphql-vs-rest', 'microservices-patterns-pitfalls', 'multi-region-active-active', 'resilience-patterns', 'zero-trust-security']
+LESSONS 100% strict (>=4q): 0: []
 TIER beginner: lessons=9 questions=41 strict=0 (0.0%) inclusive=1 (2.4%) correct_mean=74.4 distractor_mean=67.3
   back-of-envelope-estimation: q=5 strict=0 tied=0 correct_mean=75.4 distractor_mean=76.9
   cap-theorem: q=4 strict=0 tied=1 correct_mean=55.5 distractor_mean=50.2
@@ -29,21 +29,21 @@ TIER intermediate: lessons=15 questions=66 strict=0 (0.0%) inclusive=0 (0.0%) co
   replication-consistency-models: q=4 strict=0 tied=0 correct_mean=44.5 distractor_mean=45.2
   search-autocomplete: q=4 strict=0 tied=0 correct_mean=89.0 distractor_mean=73.6
   url-shortener: q=4 strict=0 tied=0 correct_mean=63.2 distractor_mean=54.7
-TIER advanced: lessons=17 questions=83 strict=64 (77.1%) inclusive=66 (79.5%) correct_mean=95.8 distractor_mean=58.8
+TIER advanced: lessons=17 questions=83 strict=0 (0.0%) inclusive=0 (0.0%) correct_mean=95.8 distractor_mean=78.9
   agentic-ai-patterns: q=6 strict=0 tied=0 correct_mean=93.7 distractor_mean=92.1
-  anti-corruption-layer: q=5 strict=5 tied=0 correct_mean=87.2 distractor_mean=42.9
-  consensus-raft: q=4 strict=4 tied=0 correct_mean=84.8 distractor_mean=45.2
-  design-instagram: q=4 strict=2 tied=0 correct_mean=98.8 distractor_mean=89.4
-  designing-ai-systems: q=6 strict=0 tied=2 correct_mean=93.8 distractor_mean=88.8
-  designing-chat-at-scale: q=5 strict=5 tied=0 correct_mean=194.4 distractor_mean=83.5
-  distributed-transactions: q=4 strict=4 tied=0 correct_mean=95.5 distractor_mean=38.6
-  domain-driven-design: q=6 strict=6 tied=0 correct_mean=100.8 distractor_mean=54.2
-  event-sourcing-cqrs: q=5 strict=5 tied=0 correct_mean=102.8 distractor_mean=55.7
-  graphql-vs-rest: q=5 strict=5 tied=0 correct_mean=90.8 distractor_mean=50.7
-  microservices-patterns-pitfalls: q=6 strict=6 tied=0 correct_mean=77.0 distractor_mean=46.4
-  multi-region-active-active: q=5 strict=5 tied=0 correct_mean=95.6 distractor_mean=50.7
-  observability: q=5 strict=3 tied=0 correct_mean=70.2 distractor_mean=33.3
-  resilience-patterns: q=4 strict=4 tied=0 correct_mean=94.2 distractor_mean=57.3
-  sharding-strategies: q=4 strict=2 tied=0 correct_mean=49.5 distractor_mean=40.3
-  stream-vs-batch: q=4 strict=3 tied=0 correct_mean=81.8 distractor_mean=57.7
-  zero-trust-security: q=5 strict=5 tied=0 correct_mean=107.0 distractor_mean=58.6
+  anti-corruption-layer: q=5 strict=0 tied=0 correct_mean=87.2 distractor_mean=74.1
+  consensus-raft: q=4 strict=0 tied=0 correct_mean=84.8 distractor_mean=76.3
+  design-instagram: q=4 strict=0 tied=0 correct_mean=98.8 distractor_mean=94.2
+  designing-ai-systems: q=6 strict=0 tied=0 correct_mean=93.8 distractor_mean=95.4
+  designing-chat-at-scale: q=5 strict=0 tied=0 correct_mean=194.4 distractor_mean=145.1
+  distributed-transactions: q=4 strict=0 tied=0 correct_mean=95.5 distractor_mean=73.5
+  domain-driven-design: q=6 strict=0 tied=0 correct_mean=100.8 distractor_mean=80.9
+  event-sourcing-cqrs: q=5 strict=0 tied=0 correct_mean=102.8 distractor_mean=77.3
+  graphql-vs-rest: q=5 strict=0 tied=0 correct_mean=90.8 distractor_mean=72.0
+  microservices-patterns-pitfalls: q=6 strict=0 tied=0 correct_mean=77.0 distractor_mean=64.6
+  multi-region-active-active: q=5 strict=0 tied=0 correct_mean=95.6 distractor_mean=70.5
+  observability: q=5 strict=0 tied=0 correct_mean=70.2 distractor_mean=47.6
+  resilience-patterns: q=4 strict=0 tied=0 correct_mean=94.2 distractor_mean=74.3
+  sharding-strategies: q=4 strict=0 tied=0 correct_mean=49.5 distractor_mean=48.2
+  stream-vs-batch: q=4 strict=0 tied=0 correct_mean=81.8 distractor_mean=70.3
+  zero-trust-security: q=5 strict=0 tied=0 correct_mean=107.0 distractor_mean=74.8
