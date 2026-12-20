@@ -160,6 +160,20 @@ describe('sync core (T-PWA-4a)', () => {
   });
 });
 
+describe('idle watch teardown', () => {
+  it('removes the visibilitychange listener on stop (#191)', () => {
+    const add = vi.spyOn(document, 'addEventListener');
+    const remove = vi.spyOn(document, 'removeEventListener');
+    const stop = startIdleWatch(() => 0);
+    const added = add.mock.calls.find((call) => call[0] === 'visibilitychange');
+    expect(added).toBeTruthy();
+    stop();
+    expect(remove).toHaveBeenCalledWith('visibilitychange', added![1]);
+    add.mockRestore();
+    remove.mockRestore();
+  });
+});
+
 describe('idle background sync failure', () => {
   beforeEach(() => {
     vi.useFakeTimers();

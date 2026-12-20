@@ -10,6 +10,27 @@ export const meta = {
   topics: ['system design', 'interview', 'search'],
 };
 
+## Why this matters
+
+"Design search autocomplete" (interviewers also call it *typeahead*) is the second
+great interview classic, the natural sequel to the [URL shortener](/lesson/url-shortener/).
+The shortener tested whether you can mint and look up keys. Autocomplete tests
+everything else at once:
+
+- **A data structure under a latency gun.** You will reach for a trie — a tree where
+  each step down adds one character, so every path spells a prefix — and then
+  discover the trie is the easy part.
+- **A read path that out-traffics the product it serves.** Every search becomes roughly
+  ten suggestion requests. The tail wags the dog: your lookup tier absorbs ~10× the
+  search engine's own query rate. 🔢 (The math is below; check it.)
+- **A serving tier that may never improvise.** At this request rate and this latency
+  budget, there is no time to *compute* an answer per keystroke. The answers must
+  already exist. Almost every design decision in this lesson is that sentence,
+  applied.
+
+If the URL shortener was a coat-check counter, autocomplete is the friend who finishes
+your sentences. Let's meet the friend properly.
+
 ## The day search started answering before the question
 
 September 8, 2010. Marissa Mayer is on stage typing into a search box — slowly,
@@ -34,27 +55,6 @@ answers with is a ranked summary of what billions of people have asked before yo
 This lesson designs the serving half: how the answer is ready before the question.
 The next lesson designs the learning half: where the answers come from, and how the
 system keeps them fresh — and keeps them from embarrassing you.
-
-## Why this matters
-
-"Design search autocomplete" (interviewers also call it *typeahead*) is the second
-great interview classic, the natural sequel to the [URL shortener](/lesson/url-shortener/).
-The shortener tested whether you can mint and look up keys. Autocomplete tests
-everything else at once:
-
-- **A data structure under a latency gun.** You will reach for a trie — a tree where
-  each step down adds one character, so every path spells a prefix — and then
-  discover the trie is the easy part.
-- **A read path that out-traffics the product it serves.** Every search becomes roughly
-  ten suggestion requests. The tail wags the dog: your lookup tier absorbs ~10× the
-  search engine's own query rate. 🔢 (The math is below; check it.)
-- **A serving tier that may never improvise.** At this request rate and this latency
-  budget, there is no time to *compute* an answer per keystroke. The answers must
-  already exist. Almost every design decision in this lesson is that sentence,
-  applied.
-
-If the URL shortener was a coat-check counter, autocomplete is the friend who finishes
-your sentences. Let's meet the friend properly.
 
 ## First, clarify the problem
 
@@ -340,8 +340,8 @@ sequenceDiagram
       question: "Why does the production design store a precomputed top-10 list at every trie node instead of ranking matches when a request arrives?",
       options: [
         "Ranking at request time would blow the tens-of-milliseconds budget when repeated a million times a second; the node list turns serving into a walk and a read",
-        "Tries cannot store ranked data, so the list has to live outside the tree",
-        "It makes the index smaller, because top-10 lists compress better than queries",
+        "Tries cannot store ranked data, so the ranked list has to live outside the tree in a separate service that the serving tier queries on every single keystroke it receives",
+        "It makes the index smaller, because top-10 lists compress better than the full query log they replace",
         "Interviewers expect it, even though it is slower in practice",
       ],
       correctIndex: 0,
@@ -349,7 +349,7 @@ sequenceDiagram
     {
       question: "A user types fast and the network delivers the answer for 'des' after the answer for 'desi'. What keeps the UI correct?",
       options: [
-        "The server processes prefixes strictly in the order typed",
+        "The server processes prefixes strictly in the order typed, queueing later keystrokes behind earlier ones at the load balancer",
         "Each request carries a sequence tag and the client paints only the newest response, discarding stale ones",
         "The debounce guarantees responses can never arrive out of order",
         "The trie returns the same list for both prefixes, so order doesn't matter",
@@ -361,7 +361,7 @@ sequenceDiagram
       options: [
         "Caching the top prefixes' lists at the edge",
         "Replicating hot trie shards read-only",
-        "Sharding by two characters instead of one for finer grain",
+        "Sharding by two characters instead of one for finer grain, splitting the hottest prefixes across more shards",
         "Ranking matches at request time so hot prefixes get fresher ordering",
       ],
       correctIndex: 3,

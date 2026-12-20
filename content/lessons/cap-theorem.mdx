@@ -130,7 +130,7 @@ details.
     {
       question: "The phone line between your two diners is cut. A CP system will...",
       options: [
-        "Keep seating customers and serving whatever's on the board, stale or not",
+        "Keep seating customers and serving whatever's on the board, stale or not, until the phone line comes back",
         "Shut down both diners permanently rather than risk a wrong answer",
         "Invent new specials on the spot and hope for the best",
         "Refuse requests it can't guarantee are correct until it can reach the other diner",
@@ -141,7 +141,7 @@ details.
       question: "What is a 'partition' in the context of the CAP theorem?",
       options: [
         "Two nodes that are both alive and reachable by clients, but unable to reach each other",
-        "A logical division of a database's rows across its servers",
+        "A logical division of a database's rows across its servers, splitting one table into stored pieces",
         "A firewall rule that blocks all client traffic to the cluster",
         "A scheduled maintenance window during off-peak hours",
       ],
@@ -150,7 +150,7 @@ details.
     {
       question: "When there is NO network partition, a distributed system can be...",
       options: [
-        "Only consistent, never available",
+        "Only consistent, never available, even when every node can still reach every other node",
         "Only available, never consistent",
         "Both consistent and available at the same time",
         "Neither — the theorem forbids it",
@@ -178,7 +178,7 @@ Want to keep pulling this thread? These talks and tutorials go further than we d
 
 ## Sources & further reading
 
-- Eric A. Brewer, "Towards Robust Distributed Systems" (PODC 2000 keynote) — the original CAP conjecture.
-- Seth Gilbert & Nancy Lynch, "Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services," *ACM SIGACT News* 33(2), 2002 — the formal proof.
+- Eric A. Brewer, ["Towards Robust Distributed Systems"](https://people.eecs.berkeley.edu/~brewer/cs262b-2004/PODC-keynote.pdf) (PODC 2000 keynote) — the original CAP conjecture.
+- Seth Gilbert & Nancy Lynch, ["Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services"](https://dl.acm.org/doi/10.1145/564585.564601), *ACM SIGACT News* 33(2), 2002 — the formal proof.
 - Daniel J. Abadi, "Consistency Tradeoffs in Modern Distributed Database System Design," *IEEE Computer* 45(2), 2012 — introduces the PACELC extension.
-- Martin Kleppmann, *Designing Data-Intensive Applications* (O'Reilly, 2017), Ch. 9 — linearizability and consistency in practice.
+- Martin Kleppmann, [*Designing Data-Intensive Applications*](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/) (O'Reilly, 2017), Ch. 9 — linearizability and consistency in practice.

@@ -10,6 +10,30 @@ export const meta = {
   topics: ['system design', 'interview', 'estimation'],
 };
 
+## Why this matters
+
+Picture the interview moment this whole topic is building toward. The
+interviewer asks: "How much storage will a year of photos take?" You know
+the method from the previous lesson — state your assumptions, round,
+multiply, sanity-check. Then you reach for the numbers the method runs
+on — how long a memory read takes, how big a photo is, what five nines
+actually costs in downtime — and your mind goes blank. A method without
+reference numbers is a scale with no weights: the motion looks right, and
+the answer is still a guess.
+
+That is why these numbers are worth learning in their own right. Every
+estimate you will make in this course — and in an interview room — stands
+on the same small set of facts: the latency ladder, the powers-of-two
+size ladder, and the availability nines. Get those roughly right and your
+designs land in the right universe. Get one wrong by a factor of ten and
+you design for the wrong universe, confidently.
+
+This lesson is where those reference numbers live: three tables, each
+with its sources and confidence marks. You do not need to memorise every
+row before moving on. Learn what each table is for, keep this page
+reachable, and let repeated use in the lessons ahead do the memorising
+for you.
+
 ## Why this page exists
 
 The previous lesson, [Back-of-the-Envelope Estimation](/lesson/back-of-envelope-estimation/),
@@ -206,7 +230,7 @@ Three moves, one per table:
       question: "A service promises 99.99% availability. How much downtime is it allowed per year?",
       options: [
         "About 52.6 minutes — under an hour a year",
-        "About 8.76 hours — one bad workday",
+        "About 8.76 hours — one bad workday, which is the downtime budget for three nines, not four",
         "About 5.26 minutes — barely one alert",
         "About 3.65 days — a long weekend",
       ],
@@ -227,7 +251,7 @@ Three moves, one per table:
       options: [
         "The classic 150 µs, because the published table is the standard",
         "Tens of microseconds on modern NVMe — the classic figure is SATA-era",
-        "About 10 ms, since flash and disk have converged in modern hardware",
+        "About 10 ms, since flash and disk have converged in modern hardware and now perform at about the same speed",
         "About 250 µs, to be safely conservative for new designs",
       ],
       correctIndex: 1,
@@ -238,7 +262,7 @@ Three moves, one per table:
         "Regulators charge per nine, so the bill is mostly compliance fees and audit costs",
         "Downtime only shrinks linearly while hardware costs grow with traffic and headcount",
         "Each nine divides the downtime budget by ten — four nines leaves ~4.4 minutes a month, no room for maintenance or manual fixes",
-        "Cloud providers stop offering discounts, credits, and support tiers once a service passes three nines",
+        "Cloud providers stop offering discounts, credits, and support tiers once a service passes three nines, so each further nine is bought at full list price",
       ],
       correctIndex: 2,
     },
